@@ -47,17 +47,25 @@ Full six-language evaluation additionally needs the language runtimes from upstr
 | model | scope | samples | pass@1 | stderr | n | date |
 |---|---|---:|---:|---:|---:|---|
 | Slayer 1B 1.09 Instruct (`slayer1b-1.09-instruct-26.11`) | Python, 6 categories | 1 (greedy) | **0.67** | 0.47 | 300 | 2026-11-29 |
+| Slayer 1B 1.09 Instruct (`slayer1b-1.09-instruct-26.11`) | **all 6 languages, 6 categories** | 1 (greedy) | **0.17** | 0.10 | 1800 | 2026-11-29 |
 
-Per category: api_usage 2.0, low_context 2.0, the other four 0.0. Result file:
-`results/slayer1b-1.09-instruct-python.json`. The two passing tasks are a `csv` API-usage task and a
-low-context task; the rest failed, as expected for a 1B model on DevBench's realistic completion tasks.
-The paper's protocol uses 5 samples at temperature 0.2; this run is greedy and one sample (see
-`PROTOCOL.md`, Deviations).
+Per language (full run): Python **0.67**, JavaScript **0.33**, TypeScript / Java / C++ / C# **0.00**.
+Per category: api_usage 0.33, code2NL_NL2code 0.33, low_context 0.33, the other three 0.00.
+Result files: `results/slayer1b-1.09-instruct-python.json`,
+`results/slayer1b-1.09-instruct-full.json` and `results/lang-<language>.json`.
+
+**Reading.** 3 passing tasks out of 1800: the model almost never finishes a realistic completion — 449
+of 450 completions per shard hit the 800-token cap (`truncated`), i.e. it loops instead of closing the
+function. This is consistent with Slayer's other code results (0/1055 on LiveCodeBench v6, 0/30 on the
+`rozmowy-1.08` Python tasks) and is a measurement of a 1B model whose context is 4096, not a harness bug
+(the harness was validated to 100% on golden completions). The paper's protocol uses 5 samples at
+temperature 0.2; this run is greedy and one sample (see `PROTOCOL.md`, Deviations).
 
 ## Status
 
 - [x] Python pilot (300 tasks)
-- [ ] full six languages (1800 tasks; needs Node/tsc, JDK, g++, .NET runtimes)
+- [x] full six languages (1800 tasks; Node/tsc, JDK, g++, .NET runtimes)
 - [ ] Bielik 11B v3.1 / LFM3-1.7B comparison
+- [ ] five-sample sampled protocol for Slayer (needs a sampling decode loop)
 
 See `PROTOCOL.md` for the exact protocol, deviations and pins.

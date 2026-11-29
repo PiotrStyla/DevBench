@@ -1,0 +1,35 @@
+{
+  "benchmark": "DevBench (microsoft/devbench)",
+  "model": "slayer1b-1.09-instruct-26.11",
+  "metric": "pass@1 (percent, mean over tasks; one greedy sample per task)",
+  "score": 0.17,
+  "stderr": 0.1,
+  "n": 1800,
+  "languages": [
+    "c_sharp",
+    "cpp",
+    "java",
+    "javascript",
+    "python",
+    "typescript"
+  ],
+  "per_language": {
+    "c_sharp": 0.0,
+    "cpp": 0.0,
+    "java": 0.0,
+    "javascript": 0.33,
+    "python": 0.67,
+    "typescript": 0.0
+  },
+  "per_category": {
+    "api_usage": 0.33,
+    "code2NL_NL2code": 0.33,
+    "code_purpose_understanding": 0.0,
+    "low_context": 0.33,
+    "pattern_matching": 0.0,
+    "syntax_completion": 0.0
+  },
+  "upstream_commit": "831495a11bd14fa0f060d99c87121fa83406a734",
+  "date": "2026-11-29",
+  "deviations": "see PROTOCOL.md"
+}
