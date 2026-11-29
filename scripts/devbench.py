@@ -114,6 +114,9 @@ def cmd_generate_slayer(args):
     print(f"model loaded: {args.model_dir} | dtype={args.dtype}", flush=True)
 
     tasks = load_tasks(args.languages, args.categories, args.limit)
+    if args.num_shards > 1:
+        tasks = [task for index, task in enumerate(tasks) if index % args.num_shards == args.shard_index]
+        print(f"shard {args.shard_index}/{args.num_shards}: {len(tasks)} tasks", flush=True)
     items = []
     for task in tasks:
         for sample in range(args.samples):
@@ -298,6 +301,8 @@ def main():
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--samples", type=int, default=1)
     p.add_argument("--max-new-tokens", type=int, default=800)
+    p.add_argument("--num-shards", type=int, default=1)
+    p.add_argument("--shard-index", type=int, default=0)
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_generate_slayer)
 
