@@ -1,0 +1,39 @@
+{
+  "benchmark": "DevBench (microsoft/devbench)",
+  "model": "slayer1b-1.09-instruct-26.11",
+  "metric": "pass@1 (percent, mean over tasks; one sample per task in this run)",
+  "score": 0.67,
+  "stderr": 0.47,
+  "n": 300,
+  "date": "2026-11-29",
+  "upstream_commit": "831495a11bd14fa0f060d99c87121fa83406a734",
+  "languages": [
+    "python"
+  ],
+  "categories": [
+    "api_usage",
+    "code2NL_NL2code",
+    "code_purpose_understanding",
+    "low_context",
+    "pattern_matching",
+    "syntax_completion"
+  ],
+  "samples_per_task": 1,
+  "max_new_tokens": 800,
+  "task_timeout_s": 30,
+  "generations_sha256": "29fd0432c47a867f77d66b5678fec9e50b3903f0bf71c7463f8599eb6f3a1605",
+  "per_language": {
+    "python": 0.67
+  },
+  "per_category": {
+    "api_usage": 2.0,
+    "code2NL_NL2code": 0.0,
+    "code_purpose_understanding": 0.0,
+    "low_context": 2.0,
+    "pattern_matching": 0.0,
+    "syntax_completion": 0.0
+  },
+  "runner_exceptions": 0,
+  "runner_exception_examples": [],
+  "deviations": "see PROTOCOL.md"
+}

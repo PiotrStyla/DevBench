@@ -42,10 +42,22 @@ python3 scripts/devbench.py report --result results/slayer1b-1.09-instruct-pytho
 Full six-language evaluation additionally needs the language runtimes from upstream's `Dockerfile`
 (Node.js + `tsc`, JDK, g++, .NET SDK); see `PROTOCOL.md`.
 
+## Results (local)
+
+| model | scope | samples | pass@1 | stderr | n | date |
+|---|---|---:|---:|---:|---:|---|
+| Slayer 1B 1.09 Instruct (`slayer1b-1.09-instruct-26.11`) | Python, 6 categories | 1 (greedy) | **0.67** | 0.47 | 300 | 2026-11-29 |
+
+Per category: api_usage 2.0, low_context 2.0, the other four 0.0. Result file:
+`results/slayer1b-1.09-instruct-python.json`. The two passing tasks are a `csv` API-usage task and a
+low-context task; the rest failed, as expected for a 1B model on DevBench's realistic completion tasks.
+The paper's protocol uses 5 samples at temperature 0.2; this run is greedy and one sample (see
+`PROTOCOL.md`, Deviations).
+
 ## Status
 
-- [ ] Python pilot (300 tasks)
-- [ ] full six languages (1800 tasks)
+- [x] Python pilot (300 tasks)
+- [ ] full six languages (1800 tasks; needs Node/tsc, JDK, g++, .NET runtimes)
 - [ ] Bielik 11B v3.1 / LFM3-1.7B comparison
 
 See `PROTOCOL.md` for the exact protocol, deviations and pins.
