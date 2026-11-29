@@ -1,0 +1,5 @@
+.cache/
+results/generations/
+__pycache__/
+*.pyc
+.env
